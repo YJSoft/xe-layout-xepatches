@@ -1,0 +1,94 @@
+<section class="xp-diff" aria-labelledby="xp-diff-title">
+	<div class="container">
+		<div class="xp-head xp-head--split">
+			<h2 id="xp-diff-title">패치 한 줄의 실제 모습</h2>
+			<p class="lead">RVE-2026-49. 휴지통 목록이 닉네임을 이스케이프 없이 출력하던 줄을 커밋 7a8a0b2가 이렇게 고쳤습니다.</p>
+		</div>
+		<figure class="xp-mapping cut graphite">
+			<figcaption class="xp-mapping__bar">
+				<code>modules/trash/tpl/trash_list.html</code>
+				<span>53번째 줄</span>
+			</figcaption>
+			<div class="xp-mapping__panes">
+				<div class="xp-pane">
+					<p class="xp-pane__label">수정 전</p>
+<pre><code><span class="xp-ctx">&lt;td class="nowr"&gt;</span>
+<span class="xp-ctx">  &lt;a href="#popup_menu_area" class="member_&#123;…&#125;"&gt;</span>
+<span class="xp-del">    &#123;$oTrashVO-&gt;unserializedObject['nick_name']&#125;</span>
+<span class="xp-ctx">  &lt;/a&gt;</span>
+<span class="xp-ctx">&lt;/td&gt;</span></code></pre>
+				</div>
+				<div class="xp-pane">
+					<p class="xp-pane__label">수정 후</p>
+<pre><code><span class="xp-ctx">&lt;td class="nowr"&gt;</span>
+<span class="xp-ctx">  &lt;a href="#popup_menu_area" class="member_&#123;…&#125;"&gt;</span>
+<span class="xp-add">    &#123;<span class="token">escape</span>($oTrashVO-&gt;unserializedObject['nick_name'], false)&#125;</span>
+<span class="xp-ctx">  &lt;/a&gt;</span>
+<span class="xp-ctx">&lt;/td&gt;</span></code></pre>
+				</div>
+			</div>
+		</figure>
+	</div>
+</section>
+<section class="xp-php" aria-labelledby="xp-php-title">
+	<div class="container">
+		<div class="xp-head xp-head--split">
+			<h2 id="xp-php-title">PHP 5.3부터 8.6까지</h2>
+			<p class="lead">master 브랜치의 커밋마다 PHP 16개 버전에서 CI를 돌립니다. 8.5와 8.6은 실험 단계입니다.</p>
+		</div>
+		<figure class="xp-ruler">
+			<ol class="xp-ruler__ticks" aria-label="CI에서 검사하는 PHP 버전">
+				<li class="xp-tick xp-tick--base">
+					<span class="xp-tick__v">5.3</span>
+					<span class="xp-tick__note">최소</span>														</li><li class="xp-tick">
+					<span class="xp-tick__v">5.4</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">5.5</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">5.6</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">7.0</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">7.1</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">7.2</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">7.3</span>
+																			</li><li class="xp-tick xp-tick--recommended">
+					<span class="xp-tick__v">7.4</span>
+										<span class="xp-tick__note">권장</span>									</li><li class="xp-tick">
+					<span class="xp-tick__v">8.0</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">8.1</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">8.2</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">8.3</span>
+																			</li><li class="xp-tick">
+					<span class="xp-tick__v">8.4</span>
+																			</li><li class="xp-tick xp-tick--experimental">
+					<span class="xp-tick__v">8.5</span>
+															<span class="xp-tick__note">실험</span>				</li><li class="xp-tick xp-tick--experimental">
+					<span class="xp-tick__v">8.6</span>
+															<span class="xp-tick__note">실험</span>				</li>			</ol>
+			<div class="xp-ruler__spans" aria-hidden="true">
+				<span class="xp-span xp-span--5">PHP 5</span>
+				<span class="xp-span xp-span--7">PHP 7</span>
+				<span class="xp-span xp-span--8">PHP 8</span>
+			</div>
+			<figcaption>.github/workflows/ci.yml의 matrix 기준</figcaption>
+		</figure>
+	</div>
+</section>
+<section class="xp-req" aria-labelledby="xp-req-title">
+	<div class="container xp-req__grid">
+		<h2 id="xp-req-title">설치 전에 확인할 것</h2>
+		<dl class="xp-rows">
+			<div class="xp-row"><dt>PHP</dt><dd>5.3.0 이상, 7.4.0 이상 권장. <code>session.auto_start = Off</code></dd></div>
+			<div class="xp-row"><dt>MySQL</dt><dd>4.1 이상. InnoDB를 쓸 수 있으면 InnoDB로, 아니면 MyISAM으로 설치합니다.</dd></div>
+			<div class="xp-row"><dt>DB 확장</dt><dd><code>mysqli</code>, 레거시 <code>mysql</code>, <code>pdo_mysql</code> 중 하나. PDO는 beta 선택지입니다.</dd></div>
+			<div class="xp-row"><dt>PHP 확장</dt><dd><code>xml</code> <code>dom</code> <code>gd</code> <code>fileinfo</code> <code>iconv</code></dd></div>
+			<div class="xp-row"><dt>쓰기 권한</dt><dd>PHP 실행 사용자가 <code>files/</code>와 그 하위에 쓸 수 있어야 합니다.</dd></div>
+		</dl>
+	</div>
+</section>

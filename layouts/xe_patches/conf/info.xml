@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="0.2">
+	<title xml:lang="ko">XE Patches</title>
+	<title xml:lang="en">XE Patches</title>
+	<description xml:lang="ko">릴리스를 배포하는 프로젝트 사이트용 반응형 레이아웃. 메인 화면은 설정한 GitHub 저장소의 릴리스를 읽어 최신 버전, 보안 수정 목록, 다운로드를 보여 줍니다. 모바일 레이아웃(m.layouts/xe_patches)은 이 레이아웃을 그대로 불러옵니다.</description>
+	<description xml:lang="en">Responsive layout for a project site that ships releases. The front page reads the configured GitHub repository for the latest version, its security fixes and downloads.</description>
+	<version>1.0.0</version>
+	<date>2026-11-28</date>
+	<author email_address="" link="https://github.com/YJSoft/xe-layout-xepatches">
+		<name xml:lang="ko">XE Patches</name>
+		<name xml:lang="en">XE Patches</name>
+	</author>
+	<license link="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</license>
+	<menus>
+		<menu name="GNB" maxdepth="2" default="true">
+			<title xml:lang="ko">메인 메뉴</title>
+			<title xml:lang="en">Main menu</title>
+		</menu>
+		<menu name="UNB" maxdepth="1">
+			<title xml:lang="ko">유틸리티 메뉴 (헤더 오른쪽)</title>
+			<title xml:lang="en">Utility menu (header, right)</title>
+		</menu>
+		<menu name="FNB" maxdepth="2">
+			<title xml:lang="ko">푸터 메뉴</title>
+			<title xml:lang="en">Footer menu</title>
+		</menu>
+	</menus>
+	<extra_vars>
+		<var name="site_name" type="text">
+			<title xml:lang="ko">사이트 이름</title>
+			<title xml:lang="en">Site name</title>
+			<description xml:lang="ko">로고 이미지가 없으면 헤더와 푸터에 글자로 표시하고, 로고가 있으면 대체 텍스트로 씁니다. 비워 두면 사이트 제목을 씁니다.</description>
+			<description xml:lang="en">Shown as text when no logo is set, otherwise used as the logo's alt text. Empty uses the site title.</description>
+		</var>
+		<var name="logo_image" type="image">
+			<title xml:lang="ko">헤더 로고</title>
+			<title xml:lang="en">Header logo</title>
+			<description xml:lang="ko">밝은 배경용 로고. 높이 32px로 표시합니다. 비워 두면 사이트 이름을 글자로 표시합니다.</description>
+			<description xml:lang="en">Logo for a light background, shown 32px tall. Empty shows the site name as text.</description>
+		</var>
+		<var name="logo_image_footer" type="image">
+			<title xml:lang="ko">푸터 로고</title>
+			<title xml:lang="en">Footer logo</title>
+			<description xml:lang="ko">어두운 푸터용 로고. 높이 28px로 표시합니다. 비워 두면 사이트 이름을 글자로 표시합니다.</description>
+			<description xml:lang="en">Logo for the dark footer, shown 28px tall. Empty shows the site name as text.</description>
+		</var>
+		<var name="favicon_light" type="image">
+			<title xml:lang="ko">파비콘 (밝은 테마)</title>
+			<title xml:lang="en">Favicon (light theme)</title>
+			<description xml:lang="ko">브라우저가 밝은 테마일 때 쓰는 PNG 파비콘. 비워 두면 관리자 화면에서 등록한 사이트 파비콘을 씁니다.</description>
+			<description xml:lang="en">PNG favicon for a light browser theme. Empty falls back to the site favicon set in the admin.</description>
+		</var>
+		<var name="favicon_dark" type="image">
+			<title xml:lang="ko">파비콘 (어두운 테마)</title>
+			<title xml:lang="en">Favicon (dark theme)</title>
+			<description xml:lang="ko">브라우저가 어두운 테마일 때 쓰는 PNG 파비콘. 비워 두면 밝은 테마용을 그대로 씁니다. 모바일 홈 화면 아이콘은 관리자 화면의 사이트 설정에서 등록하세요.</description>
+			<description xml:lang="en">PNG favicon for a dark browser theme. Empty reuses the light one. Set the home screen icon in the admin site settings.</description>
+		</var>
+		<var name="github_repo" type="text">
+			<title xml:lang="ko">GitHub 저장소</title>
+			<title xml:lang="en">GitHub repository</title>
+			<description xml:lang="ko">owner/name 형식. 메인 화면의 최신 버전, 보안 수정 목록, 다운로드를 이 저장소의 GitHub 릴리스에서 읽습니다. 비워 두면 릴리스 영역을 표시하지 않습니다.</description>
+			<description xml:lang="en">owner/name. The front page reads this repository's GitHub releases. Empty hides the release sections.</description>
+		</var>
+		<var name="use_home" type="select">
+			<title xml:lang="ko">메인 화면 구성</title>
+			<title xml:lang="en">Front page sections</title>
+			<options value="Y">
+				<title xml:lang="ko">시작 모듈에서 표시</title>
+				<title xml:lang="en">Show on the index module</title>
+			</options>
+			<options value="N">
+				<title xml:lang="ko">표시하지 않음</title>
+				<title xml:lang="en">Hide</title>
+			</options>
+		</var>
+		<var name="hero_title" type="text">
+			<title xml:lang="ko">메인 제목</title>
+			<title xml:lang="en">Front page headline</title>
+			<description xml:lang="ko">최신 버전 번호 아래에 크게 표시하는 한 줄. 비워 두면 "최신 릴리스".</description>
+			<description xml:lang="en">The line under the latest version number. Empty shows "Latest release" in Korean.</description>
+		</var>
+		<var name="hero_lead" type="text">
+			<title xml:lang="ko">메인 소개 문장</title>
+			<title xml:lang="en">Front page lead</title>
+			<description xml:lang="ko">메인 제목 아래 한 문장. 비워 두면 표시하지 않습니다.</description>
+			<description xml:lang="en">One sentence under the headline. Empty hides it.</description>
+		</var>
+		<var name="download_title" type="text">
+			<title xml:lang="ko">다운로드 영역 제목</title>
+			<title xml:lang="en">Download section title</title>
+			<description xml:lang="ko">비워 두면 "내려받기".</description>
+			<description xml:lang="en">Empty shows "Download" in Korean.</description>
+		</var>
+		<var name="download_lead" type="text">
+			<title xml:lang="ko">다운로드 영역 설명</title>
+			<title xml:lang="en">Download section lead</title>
+			<description xml:lang="ko">다운로드 영역 제목 아래 한 문장. 비워 두면 표시하지 않습니다.</description>
+			<description xml:lang="en">One sentence under the download title. Empty hides it.</description>
+		</var>
+		<var name="footer_line" type="text">
+			<title xml:lang="ko">푸터 문장</title>
+			<title xml:lang="en">Footer statement</title>
+			<description xml:lang="ko">푸터에 크게 표시할 한 문장. 비워 두면 표시하지 않습니다.</description>
+			<description xml:lang="en">One large sentence in the footer. Empty hides it.</description>
+		</var>
+		<var name="footer_legal" type="textarea">
+			<title xml:lang="ko">푸터 고지문</title>
+			<title xml:lang="en">Footer notices</title>
+			<description xml:lang="ko">푸터 맨 아래의 상표·라이선스 고지. 줄마다 한 문단으로 표시하고, 같은 줄 안의 a, br, strong, em, code 태그를 쓸 수 있습니다. 비워 두면 표시하지 않습니다.</description>
+			<description xml:lang="en">Trademark and license notices at the bottom of the footer. One paragraph per line; a, br, strong, em and code tags are allowed. Empty hides them.</description>
+		</var>
+		<var name="refresh_token" type="text">
+			<title xml:lang="ko">릴리스 갱신 토큰</title>
+			<title xml:lang="en">Release refresh token</title>
+			<description xml:lang="ko">GitHub Actions 같은 외부에서 layouts/xe_patches/refresh.php 를 호출해 메인 화면 버전 캐시를 바로 갱신할 때 쓰는 비밀값. 32자 이상의 임의 문자열을 넣고 같은 값을 Actions secret에 저장합니다. 비워 두면 외부 갱신을 받지 않습니다.</description>
+			<description xml:lang="en">Secret for calling layouts/xe_patches/refresh.php from outside (e.g. GitHub Actions) to refresh the front page release cache. At least 32 random characters. Leave empty to disable.</description>
+		</var>
+	</extra_vars>
+</layout>

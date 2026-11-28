@@ -1,0 +1,105 @@
+<config autoescape="on" />
+<!--// XE Patches layout. Menus: GNB (main), UNB (header utility), FNB (footer). -->
+{@
+	require_once(_XE_PATH_ . 'layouts/xe_patches/lib/view.php');
+	$xp = xe_patches_view($layout_info, $site_module_info, $current_module_info, $act);
+	Context::addHtmlHeader('<meta name="viewport" content="width=device-width, initial-scale=1">');
+	Context::addHtmlHeader('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
+	Context::addHtmlHeader('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">');
+	Context::addBodyClass('xp-body');
+	xe_patches_favicon_headers($xp);
+}
+<load target="css/layout.css" />
+<load target="js/xp.js" type="body" />
+
+<a class="xp-skip" href="#xp-main">본문 바로가기</a>
+
+<header class="xp-nav">
+	<div class="container xp-nav__row">
+		<a class="xp-wordmark" href="{getUrl('')}"><img cond="$xp->logo" src="{$xp->logo}" height="32" alt="{$xp->site_name}" /><block cond="!$xp->logo">{$xp->site_name}</block></a>
+
+		<nav class="xp-gnb" aria-label="메인 메뉴" cond="$GNB->list">
+			<ul class="xp-gnb__list">
+				<li loop="$GNB->list => $key1, $val1" cond="$val1['link']" class="xp-gnb__item<!--@if($val1['list'])--> has-sub<!--@end-->">
+					<a href="{$val1['href']}" class="xp-gnb__link" aria-current="page"|cond="$val1['selected']" target="_blank"|cond="$val1['open_window'] == 'Y'" rel="noopener"|cond="$val1['open_window'] == 'Y'">{$val1['link']|noescape}<include cond="xe_patches_is_external($val1['href'])" target="_ext.html" /></a>
+					<ul class="xp-gnb__sub" cond="$val1['list']">
+						<li loop="$val1['list'] => $key2, $val2" cond="$val2['link']">
+							<a href="{$val2['href']}" aria-current="page"|cond="$val2['selected']" target="_blank"|cond="$val2['open_window'] == 'Y'" rel="noopener"|cond="$val2['open_window'] == 'Y'">{$val2['link']|noescape}<include cond="xe_patches_is_external($val2['href'])" target="_ext.html" /></a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</nav>
+
+		<ul class="xp-unb" cond="$UNB->list">
+			<li loop="$UNB->list => $key1, $val1" cond="$val1['link']">
+				<a href="{$val1['href']}" class="xp-unb__link" target="_blank"|cond="$val1['open_window'] == 'Y'" rel="noopener"|cond="$val1['open_window'] == 'Y'">{$val1['link']|noescape}<include cond="xe_patches_is_external($val1['href'])" target="_ext.html" /></a>
+			</li>
+		</ul>
+
+		<details class="xp-menu">
+			<summary class="xp-menu__toggle">메뉴</summary>
+			<nav class="xp-menu__panel" aria-label="전체 메뉴">
+				<ul>
+					<li loop="$GNB->list => $key1, $val1" cond="$val1['link']">
+						<a href="{$val1['href']}" aria-current="page"|cond="$val1['selected']">{$val1['link']|noescape}<include cond="xe_patches_is_external($val1['href'])" target="_ext.html" /></a>
+						<ul cond="$val1['list']">
+							<li loop="$val1['list'] => $key2, $val2" cond="$val2['link']"><a href="{$val2['href']}">{$val2['link']|noescape}<include cond="xe_patches_is_external($val2['href'])" target="_ext.html" /></a></li>
+						</ul>
+					</li>
+					<li loop="$UNB->list => $key1, $val1" cond="$val1['link']"><a href="{$val1['href']}">{$val1['link']|noescape}<include cond="xe_patches_is_external($val1['href'])" target="_ext.html" /></a></li>
+				</ul>
+			</nav>
+		</details>
+	</div>
+</header>
+
+<main id="xp-main">
+	<block cond="$xp->is_home">
+		<include target="_home.html" />
+	</block>
+	<block cond="!$xp->is_home">
+		<div class="xp-pagehead">
+			<div class="container">
+				<!--// a module skin may name the page (member skins do); the module title is the fallback -->
+				<h1 class="xp-pagehead__title" cond="$xp_pagehead">{$xp_pagehead}</h1>
+				<h1 class="xp-pagehead__title" cond="!$xp_pagehead">{$module_info->browser_title}</h1>
+			</div>
+		</div>
+		<div class="container">
+			<div class="xp-content" id="content">
+				<div class="xp-notice xp-notice--{$XE_VALIDATOR_MESSAGE_TYPE}" cond="$XE_VALIDATOR_MESSAGE" role="status">{$XE_VALIDATOR_MESSAGE}</div>
+				{$content|noescape}
+			</div>
+		</div>
+	</block>
+</main>
+
+<footer class="xp-foot">
+	<div class="container">
+		<a class="xp-foot__logo" href="{getUrl('')}"><img cond="$xp->logo_footer" src="{$xp->logo_footer}" height="28" alt="{$xp->site_name}" /><block cond="!$xp->logo_footer">{$xp->site_name}</block></a>
+		<p class="xp-foot__line" cond="$xp->footer_line">{$xp->footer_line}</p>
+		<div class="xp-foot__cols">
+			<nav class="xp-fnb" aria-label="푸터 메뉴" cond="$FNB->list">
+				<div class="xp-fnb__group" loop="$FNB->list => $key1, $val1" cond="$val1['link']">
+					<a href="{$val1['href']}" class="xp-fnb__head" target="_blank"|cond="$val1['open_window'] == 'Y'" rel="noopener"|cond="$val1['open_window'] == 'Y'">{$val1['link']|noescape}<include cond="xe_patches_is_external($val1['href'])" target="_ext.html" /></a>
+					<ul cond="$val1['list']">
+						<li loop="$val1['list'] => $key2, $val2" cond="$val2['link']"><a href="{$val2['href']}" target="_blank"|cond="$val2['open_window'] == 'Y'" rel="noopener"|cond="$val2['open_window'] == 'Y'">{$val2['link']|noescape}<include cond="xe_patches_is_external($val2['href'])" target="_ext.html" /></a></li>
+					</ul>
+				</div>
+			</nav>
+			<ul class="xp-account">
+				<block cond="!$is_logged">
+					<li><a href="{getUrl('act', 'dispMemberLoginForm')}">로그인</a></li>
+					<li><a href="{getUrl('act', 'dispMemberSignUpForm')}">회원가입</a></li>
+				</block>
+				<block cond="$is_logged">
+					<li><a href="{getUrl('act', 'dispMemberInfo')}">{$logged_info->nick_name}</a></li>
+					<li cond="$logged_info->is_admin == 'Y'"><a href="{getUrl('', 'module', 'admin')}">관리자</a></li>
+					<li><a href="{getUrl('act', 'dispMemberLogout')}">로그아웃</a></li>
+				</block>
+			</ul>
+		</div>
+		<div class="xp-foot__legal" cond="$xp->footer_legal">{$xp->footer_legal|noescape}</div>
+	</div>
+</footer>
