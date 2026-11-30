@@ -148,6 +148,11 @@ a:hover > .xp-ext, a:focus-visible > .xp-ext { opacity: 1; }
 .xp-release:first-child .xp-release__tag { font-size: var(--text-2xl); }
 .xp-release__date { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .xp-release__kind { font-size: var(--text-sm); color: var(--color-muted); }
+.xp-hero__fig--soon { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; }
+/* The legacy line: same composition as the download section, on the second paper with a rule on top. */
+.xp-legacy { padding-block: var(--section-gap-s); background: var(--color-paper-2); border-top: 2px solid var(--color-ink); }
+.xp-legacy__tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm) var(--space-md); margin: 0; color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.xp-legacy__fig { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
 
 /* ---------- sub pages ---------- */
 .xp-pagehead { padding-block: var(--space-2xl) var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }

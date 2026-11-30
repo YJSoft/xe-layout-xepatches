@@ -1,10 +1,11 @@
-<!--// Front page, shown on the index page module: the release sections read from GitHub, with the index page's own content (edited in the admin) between them. -->
+<!--// Front page, shown on the index page module: the release sections read from GitHub, with the index page's own content (edited in the admin) between them. With main_since set, the hero and the download section carry the main line (or its development branch) and a second section carries the legacy line. -->
 
 <section class="xp-hero" aria-labelledby="xp-hero-title">
 	<canvas class="xp-field" aria-hidden="true" data-words="{$xp->field_words}"></canvas>
 	<div class="container xp-hero__inner">
 		<h1 id="xp-hero-title" class="xp-hero__title">
 			<span class="xp-hero__fig" cond="$xp->latest">{$xp->tag}</span>
+			<span class="xp-hero__fig xp-hero__fig--soon" cond="!$xp->latest && $xp->dev">정식 릴리스 준비 중</span>
 			<span class="xp-hero__line">{$xp->hero_title}</span>
 		</h1>
 		<p class="lead xp-hero__lead" cond="$xp->hero_lead">{$xp->hero_lead}</p>
@@ -12,9 +13,40 @@
 			<a class="key key--primary" href="{$xp->zip}">{$xp->tag} 내려받기</a>
 			<a class="key" href="{$xp->notes}">변경 내역 보기</a>
 		</div>
-		<div class="xp-actions" cond="!$xp->latest && $xp->repo_url">
+		<div class="xp-actions" cond="!$xp->latest && $xp->dev">
+			<a class="key key--primary" href="{$xp->dev_zip}">개발 버전 내려받기</a>
+			<a class="key" href="{$xp->dev_url}">{$xp->dev_branch} 브랜치 보기</a>
+		</div>
+		<div class="xp-actions" cond="!$xp->latest && !$xp->dev && $xp->repo_url">
 			<a class="key key--primary" href="{$xp->repo_url}/releases">릴리스 목록 보기</a>
 		</div>
+	</div>
+</section>
+
+<section class="xp-get xp-legacy" id="legacy" aria-labelledby="xp-legacy-title" cond="$xp->legacy">
+	<div class="container xp-get__grid">
+		<div class="xp-get__text">
+			<h2 id="xp-legacy-title">{$xp->legacy_title}</h2>
+			<p class="xp-legacy__tag"><span class="xp-legacy__fig">{$xp->legacy_tag}</span> <time datetime="{$xp->legacy_date}">{$xp->legacy_date}</time></p>
+			<p class="lead" cond="$xp->legacy_lead">{$xp->legacy_lead}</p>
+			<div class="xp-actions">
+				<a class="key key--primary" href="{$xp->legacy_zip}">{$xp->legacy_tag} 내려받기</a>
+				<a class="key" href="{$xp->legacy_tgz}">tar.gz 받기</a>
+				<a class="key" href="{$xp->legacy_notes}">변경 내역 보기</a>
+			</div>
+			<div class="xp-cmd cut">
+				<code class="xp-cmd__text">{$xp->legacy_clone}</code>
+				<button type="button" class="xp-cmd__copy" data-copy="{$xp->legacy_clone}" hidden>복사</button>
+				<span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+			</div>
+		</div>
+		<ol class="xp-releases" aria-label="{$xp->legacy_title} 최근 릴리스" cond="count($xp->legacy_releases)">
+			<li loop="$xp->legacy_releases => $xp_i, $xp_r" class="xp-release">
+				<a class="xp-release__tag" href="{$xp_r['url']}"|cond="$xp_r['url']" href="{$xp->repo_url}/releases"|cond="!$xp_r['url']">{$xp_r['tag']}</a>
+				<time class="xp-release__date" datetime="{$xp_r['date']}">{$xp_r['date']}</time>
+				<span class="xp-release__kind" cond="$xp_r['prerelease']">사전 배포</span>
+			</li>
+		</ol>
 	</div>
 </section>
 
@@ -40,7 +72,7 @@
 
 <div class="xp-home-content" cond="trim(strip_tags($content, '<img><iframe><video><svg>')) !== ''">{$content|noescape}</div>
 
-<section class="xp-get" id="download" aria-labelledby="xp-get-title" cond="$xp->repo_url">
+<section class="xp-get" id="download" aria-labelledby="xp-get-title" cond="$xp->repo_url && ($xp->latest || $xp->dev || !$xp->legacy)">
 	<div class="container xp-get__grid">
 		<div class="xp-get__text">
 			<h2 id="xp-get-title">{$xp->download_title}</h2>
@@ -52,6 +84,15 @@
 			<div class="xp-cmd cut" cond="$xp->latest">
 				<code class="xp-cmd__text">{$xp->clone}</code>
 				<button type="button" class="xp-cmd__copy" data-copy="{$xp->clone}" hidden>복사</button>
+				<span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+			</div>
+			<div class="xp-actions" cond="!$xp->latest && $xp->dev">
+				<a class="key" href="{$xp->dev_zip}">개발 버전 zip 받기</a>
+				<a class="key" href="{$xp->dev_tgz}">tar.gz 받기</a>
+			</div>
+			<div class="xp-cmd cut" cond="!$xp->latest && $xp->dev">
+				<code class="xp-cmd__text">{$xp->dev_clone}</code>
+				<button type="button" class="xp-cmd__copy" data-copy="{$xp->dev_clone}" hidden>복사</button>
 				<span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
 			</div>
 		</div>

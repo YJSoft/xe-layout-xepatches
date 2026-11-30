@@ -4,8 +4,8 @@
 	<title xml:lang="en">XE Patches (mobile)</title>
 	<description xml:lang="ko">릴리스를 배포하는 프로젝트 사이트용 반응형 레이아웃. 메인 화면은 설정한 GitHub 저장소의 릴리스를 읽어 최신 버전, 보안 수정 목록, 다운로드를 보여 줍니다. 모바일 레이아웃(m.layouts/xe_patches)은 이 레이아웃을 그대로 불러옵니다.</description>
 	<description xml:lang="en">Responsive layout for a project site that ships releases. The front page reads the configured GitHub repository for the latest version, its security fixes and downloads.</description>
-	<version>1.0.0</version>
-	<date>2026-11-28</date>
+	<version>1.1.0</version>
+	<date>2026-11-30</date>
 	<author email_address="" link="https://github.com/YJSoft/xe-layout-xepatches">
 		<name xml:lang="ko">XE Patches</name>
 		<name xml:lang="en">XE Patches</name>
@@ -85,6 +85,30 @@
 			<title xml:lang="en">Front page lead</title>
 			<description xml:lang="ko">메인 제목 아래 한 문장. 비워 두면 표시하지 않습니다.</description>
 			<description xml:lang="en">One sentence under the headline. Empty hides it.</description>
+		</var>
+		<var name="main_since" type="text">
+			<title xml:lang="ko">메인 버전 기준</title>
+			<title xml:lang="en">Main line from version</title>
+			<description xml:lang="ko">예: 1.12.0. 이 버전 이상의 릴리스를 메인 제품으로, 그보다 낮은 릴리스를 이전 버전으로 나눠 보여 줍니다. 비워 두면 릴리스를 한 줄로 보여 줍니다.</description>
+			<description xml:lang="en">For example 1.12.0. Releases from this version on are the main line; older ones show in a separate legacy section. Empty keeps one line.</description>
+		</var>
+		<var name="dev_branch" type="text">
+			<title xml:lang="ko">개발 브랜치</title>
+			<title xml:lang="en">Development branch</title>
+			<description xml:lang="ko">메인 버전의 정식 릴리스가 아직 없을 때 이 브랜치의 zip을 개발 버전으로 내려받게 합니다. 예: master</description>
+			<description xml:lang="en">While the main line has no stable release, this branch's archive is offered as the development version. For example master.</description>
+		</var>
+		<var name="legacy_title" type="text">
+			<title xml:lang="ko">이전 버전 영역 제목</title>
+			<title xml:lang="en">Legacy section title</title>
+			<description xml:lang="ko">메인 버전 기준보다 낮은 릴리스를 보여 주는 영역의 제목. 비워 두면 "이전 버전".</description>
+			<description xml:lang="en">Title of the section for releases below the main line. Empty shows "Previous versions" in Korean.</description>
+		</var>
+		<var name="legacy_lead" type="text">
+			<title xml:lang="ko">이전 버전 영역 설명</title>
+			<title xml:lang="en">Legacy section lead</title>
+			<description xml:lang="ko">이전 버전 영역 제목 아래 한 문장. 비워 두면 표시하지 않습니다.</description>
+			<description xml:lang="en">One sentence under the legacy title. Empty hides it.</description>
 		</var>
 		<var name="download_title" type="text">
 			<title xml:lang="ko">다운로드 영역 제목</title>

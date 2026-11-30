@@ -135,12 +135,38 @@ if(!function_exists('xe_patches_view'))
 		$v->latest = null;
 		$v->releases = array();
 		$v->advisories = null;
+		// Two lines from one repository: releases from main_since on are the main product,
+		// older version lines are the maintained legacy line. Empty main_since keeps one line.
+		$v->main_since = xe_patches_setting($layout_info, 'main_since');
+		$v->dev_branch = xe_patches_setting($layout_info, 'dev_branch');
+		if(!preg_match('@^[A-Za-z0-9._/-]{1,100}$@', $v->dev_branch) || strpos($v->dev_branch, '..') !== false) $v->dev_branch = '';
+		$v->legacy = null;
+		$v->legacy_releases = array();
+		$v->legacy_title = xe_patches_setting($layout_info, 'legacy_title', '이전 버전');
+		$v->legacy_lead = xe_patches_setting($layout_info, 'legacy_lead');
 		if($v->is_home && $v->repo !== '')
 		{
 			$releases = xe_patches_releases($v->repo);
-			$v->releases = array_slice($releases, 0, 6);
-			$v->latest = xe_patches_latest($releases);
 			$v->advisories = xe_patches_advisories($releases);
+			if($v->main_since !== '')
+			{
+				$main = $legacy = array();
+				foreach($releases as $release)
+				{
+					$version = preg_replace('/^v/i', '', $release['tag']);
+					if(version_compare($version, $v->main_since, '>=')) $main[] = $release;
+					else $legacy[] = $release;
+				}
+				$v->releases = array_slice($main, 0, 6);
+				foreach($main as $release) { if(!$release['prerelease']) { $v->latest = $release; break; } }
+				$v->legacy_releases = array_slice($legacy, 0, 6);
+				foreach($legacy as $release) { if(!$release['prerelease']) { $v->legacy = $release; break; } }
+			}
+			else
+			{
+				$v->releases = array_slice($releases, 0, 6);
+				$v->latest = xe_patches_latest($releases);
+			}
 		}
 		if($v->latest)
 		{
@@ -150,6 +176,25 @@ if(!function_exists('xe_patches_view'))
 			$v->tgz = $v->repo_url . '/archive/refs/tags/' . rawurlencode($tag) . '.tar.gz';
 			$v->notes = $v->latest['url'] ? $v->latest['url'] : $v->repo_url . '/releases';
 			$v->clone = 'git clone -b ' . $tag . ' ' . $v->repo_url . '.git';
+		}
+		// No release on the main line yet: offer the development branch as a download.
+		$v->dev = !$v->latest && $v->main_since !== '' && $v->dev_branch !== '' && $v->repo_url !== '' && $v->is_home;
+		if($v->dev)
+		{
+			$v->dev_zip = $v->repo_url . '/archive/refs/heads/' . str_replace('%2F', '/', rawurlencode($v->dev_branch)) . '.zip';
+			$v->dev_tgz = $v->repo_url . '/archive/refs/heads/' . str_replace('%2F', '/', rawurlencode($v->dev_branch)) . '.tar.gz';
+			$v->dev_url = $v->repo_url . '/tree/' . str_replace('%2F', '/', rawurlencode($v->dev_branch));
+			$v->dev_clone = 'git clone -b ' . $v->dev_branch . ' ' . $v->repo_url . '.git';
+		}
+		if($v->legacy)
+		{
+			$tag = $v->legacy['tag'];
+			$v->legacy_tag = $tag;
+			$v->legacy_zip = $v->repo_url . '/archive/refs/tags/' . rawurlencode($tag) . '.zip';
+			$v->legacy_tgz = $v->repo_url . '/archive/refs/tags/' . rawurlencode($tag) . '.tar.gz';
+			$v->legacy_notes = $v->legacy['url'] ? $v->legacy['url'] : $v->repo_url . '/releases';
+			$v->legacy_clone = 'git clone -b ' . $tag . ' ' . $v->repo_url . '.git';
+			$v->legacy_date = $v->legacy['date'];
 		}
 		$v->field_words = array();
 		if($v->advisories)
